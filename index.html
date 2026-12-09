@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070b16">
+  <meta name="description" content="DeskBot — pembantu digital futuristik">
+  <title>DeskBot | AI Control Center</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="DeskBot Home">
+        <div class="brand-mark"><span></span><span></span><span></span></div>
+        <div><strong>DESK<span>BOT</span></strong><small>PERSONAL CONTROL SYSTEM</small></div>
+      </a>
+      <div class="top-actions">
+        <span class="live-dot"></span><span class="online-label">SYSTEM ONLINE</span>
+        <button id="themeBtn" class="icon-btn" aria-label="Tukar tema" title="Tukar tema">◐</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="pulse"></span> DESKBOT INTERFACE / V1.0</div>
+          <h1>Selamat datang,<br><span class="gradient-text">operator.</span></h1>
+          <p>Pusat kawalan peribadi anda. Berbual, gunakan suara dan akses panel kawalan daripada satu skrin.</p>
+          <div class="hero-meta"><span class="meta-chip">◈ LOCAL INTERFACE</span><span class="meta-chip">◉ VOICE READY</span></div>
+        </div>
+        <div class="orb-wrap" aria-label="Animasi DeskBot">
+          <div class="orb-ring ring-one"></div><div class="orb-ring ring-two"></div>
+          <div class="orb"><div class="orb-eye eye-left"></div><div class="orb-eye eye-right"></div><div class="orb-mouth"></div><div class="orb-glint"></div></div>
+          <div class="orb-caption"><span class="live-dot"></span> DESKBOT CORE</div>
+        </div>
+      </section>
+
+      <section class="status-grid">
+        <article class="status-card"><div class="card-icon cyan">⌁</div><div><small>STATUS</small><strong id="statusText">Standby</strong></div><span class="status-line"></span></article>
+        <article class="status-card"><div class="card-icon purple">◉</div><div><small>VOICE ENGINE</small><strong id="voiceStatus">Semak sokongan</strong></div></article>
+        <article class="status-card"><div class="card-icon blue">⌂</div><div><small>DEVICE</small><strong>Android / Web</strong></div></article>
+      </section>
+
+      <section class="main-grid">
+        <article class="panel assistant-panel">
+          <div class="panel-heading"><div><span class="section-index">01 / ASSISTANT</span><h2>DeskBot AI</h2></div><span class="tag">INTERACTIVE</span></div>
+          <div class="chat-window" id="chatWindow" aria-live="polite">
+            <div class="message bot-message"><div class="avatar">DB</div><div class="bubble"><small>DESKBOT · NOW</small><p>Hai! Saya DeskBot. Saya boleh berbual ringkas, menjawab arahan asas dan membaca jawapan menggunakan suara jika pelayar menyokongnya.</p></div></div>
+          </div>
+          <div class="quick-prompts">
+            <button class="prompt-btn" data-prompt="Siapa awak?">Siapa awak?</button>
+            <button class="prompt-btn" data-prompt="Beri saya motivasi">Motivasi</button>
+            <button class="prompt-btn" data-prompt="Buka panel TV">Panel TV</button>
+          </div>
+          <form id="chatForm" class="chat-form">
+            <input id="chatInput" autocomplete="off" placeholder="Taip arahan kepada DeskBot..." aria-label="Mesej kepada DeskBot">
+            <button class="send-btn" type="submit" aria-label="Hantar mesej">➤</button>
+          </form>
+          <div class="voice-row"><button id="micBtn" class="secondary-btn">🎙 <span>Mula bercakap</span></button><button id="speakToggle" class="secondary-btn active">🔊 <span>Suara aktif</span></button><span class="hint">Suara memerlukan kebenaran mikrofon</span></div>
+        </article>
+
+        <aside class="side-stack">
+          <article class="panel remote-panel" id="tvPanel">
+            <div class="panel-heading"><div><span class="section-index">02 / DEVICE CONTROL</span><h2>TV Remote</h2></div><span class="tag warning">IR LIMIT</span></div>
+            <div class="device-screen"><div class="screen-glow"></div><span class="screen-label">ANDROID / GOOGLE TV</span><div class="screen-symbol">◉</div><strong>CONTROL HUB</strong><small>REMOTE INTERFACE</small></div>
+            <p class="small-copy">Butang ini ialah panel visual. Laman web tidak boleh menghantar isyarat inframerah terus melalui aplikasi IR Remote telefon.</p>
+            <div class="remote-pad">
+              <button class="remote-key power" data-action="Kuasa TV">⏻</button>
+              <button class="remote-key" data-action="Home TV">⌂</button>
+              <button class="remote-key" data-action="Kembali">↶</button>
+              <div class="dpad">
+                <button class="dpad-up" data-action="Atas">▲</button>
+                <button class="dpad-left" data-action="Kiri">◀</button>
+                <button class="dpad-ok" data-action="Pilih">OK</button>
+                <button class="dpad-right" data-action="Kanan">▶</button>
+                <button class="dpad-down" data-action="Bawah">▼</button>
+              </div>
+              <button class="remote-key" data-action="Volume turun">－</button>
+              <button class="remote-key" data-action="Volume naik">＋</button>
+              <button class="remote-key" data-action="Mute">🔇</button>
+            </div>
+            <div class="remote-note" id="remoteNote">Sambungan IR: belum disambungkan</div>
+          </article>
+
+          <article class="panel tools-panel">
+            <div class="panel-heading"><div><span class="section-index">03 / QUICK TOOLS</span><h2>Tools</h2></div></div>
+            <div class="tool-list">
+              <button class="tool-item" id="clockTool"><span class="tool-symbol">◷</span><span><strong>Jam digital</strong><small>Tarikh & masa tempatan</small></span><b>↗</b></button>
+              <button class="tool-item" id="focusTool"><span class="tool-symbol">◎</span><span><strong>Mod fokus</strong><small>Kurangkan gangguan</small></span><b>↗</b></button>
+              <button class="tool-item" id="helpTool"><span class="tool-symbol">?</span><span><strong>Pusat bantuan</strong><small>Cara menggunakan DeskBot</small></span><b>↗</b></button>
+            </div>
+            <div id="toolOutput" class="tool-output">Pilih satu alat untuk bermula.</div>
+          </article>
+        </aside>
+      </section>
+      <footer><div class="footer-brand">DESKBOT <span>●</span></div><p>Dibina untuk kegunaan peribadi · Versi 1.0</p><p class="footer-disclaimer">Pembantu demo ini tidak mempunyai sambungan AI awan atau kawalan perkakasan automatik secara lalai.</p></footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
