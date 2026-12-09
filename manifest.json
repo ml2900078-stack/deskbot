@@ -1,0 +1,9 @@
+{
+  "name": "DeskBot Control Center",
+  "short_name": "DeskBot",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#070b16",
+  "theme_color": "#070b16",
+  "description": "Pembantu digital peribadi DeskBot"
+}
